@@ -85,12 +85,6 @@ authRouter.post("/signup", async (c) => {
       if (invite) dbUtils.markInviteUsed(invite.id, userId);
     }
 
-    const existingUserIds = dbUtils.getAllUserIds(userId);
-    for (const existingUserId of existingUserIds) {
-      dbUtils.follow(userId, existingUserId);
-      dbUtils.follow(existingUserId, userId);
-    }
-
     const { sessionId } = dbUtils.createSession(userId);
     setCookie(c, COOKIE_NAME, sessionId, COOKIE_OPTIONS);
 

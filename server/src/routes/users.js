@@ -6,14 +6,6 @@ import { formatUserProfile, formatPost } from "../lib/formatters.js";
 
 export const usersRouter = new Hono();
 
-function formatUserWithCounts(user) {
-  return {
-    ...formatUserProfile(user),
-    followers: dbUtils.getFollowerCount(user.id),
-    following: dbUtils.getFollowingCount(user.id),
-  };
-}
-
 function resolveUserId(id, currentUser) {
   if (id === "me") return currentUser.id;
 
@@ -43,12 +35,7 @@ usersRouter.get("/:id", ensureSession, async (c) => {
   const user = dbUtils.getUserById(userId);
   if (!user) return c.json({ error: "Not found" }, 404);
 
-  const isFollowing = currentUser.id !== userId ? dbUtils.isFollowing(currentUser.id, userId) : false;
-
-  return c.json({
-    ...formatUserWithCounts(user),
-    isFollowing,
-  });
+  return c.json(formatUserProfile(user));
 });
 
 usersRouter.patch("/:id", ensureSession, async (c) => {
@@ -79,52 +66,7 @@ usersRouter.patch("/:id", ensureSession, async (c) => {
     if (key) deleteObject(key).catch(() => {});
   }
 
-  return c.json(formatUserWithCounts(user));
-});
-
-usersRouter.get("/:id/followers", ensureSession, async (c) => {
-  const id = c.req.param("id");
-  const currentUser = c.get("user");
-  const userId = resolveUserId(id, currentUser);
-  if (!userId) return c.json({ error: "Not found" }, 404);
-
-  const followers = dbUtils.getFollowers(userId);
-  return c.json(followers.map(u => formatUserProfile(u)));
-});
-
-usersRouter.get("/:id/following", ensureSession, async (c) => {
-  const id = c.req.param("id");
-  const currentUser = c.get("user");
-  const userId = resolveUserId(id, currentUser);
-  if (!userId) return c.json({ error: "Not found" }, 404);
-
-  const following = dbUtils.getFollowing(userId);
-  return c.json(following.map(u => formatUserProfile(u)));
-});
-
-usersRouter.post("/:id/follow", ensureSession, async (c) => {
-  const id = resolveUserId(c.req.param("id"), c.get("user"));
-  const currentUser = c.get("user");
-  if (!id) return c.json({ error: "Not found" }, 404);
-
-  if (id === currentUser.id) return c.json({ error: "Cannot follow yourself" }, 400);
-
-  const user = dbUtils.getUserById(id);
-  if (!user) return c.json({ error: "Not found" }, 404);
-
-  dbUtils.follow(currentUser.id, id);
-  dbUtils.createNotification(id, "follow", currentUser.id);
-
-  return c.json({ success: true });
-});
-
-usersRouter.delete("/:id/follow", ensureSession, async (c) => {
-  const id = resolveUserId(c.req.param("id"), c.get("user"));
-  const currentUser = c.get("user");
-  if (!id) return c.json({ error: "Not found" }, 404);
-
-  dbUtils.unfollow(currentUser.id, id);
-  return c.json({ success: true });
+  return c.json(formatUserProfile(user));
 });
 
 usersRouter.get("/:id/posts", ensureSession, async (c) => {

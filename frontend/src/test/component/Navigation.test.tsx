@@ -38,7 +38,7 @@ type NavUser = {
 
 type NavNotification = {
   id: string;
-  type: "reaction" | "comment" | "follow" | "invite";
+  type: "reaction" | "comment" | "invite";
   fromUserId: string;
   fromUsername: string;
   fromDisplayName: string;

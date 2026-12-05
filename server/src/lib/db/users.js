@@ -76,13 +76,6 @@ export const userQueries = {
     `).all();
   },
 
-  getAllUserIds(excludeId = null) {
-    if (excludeId) {
-      return db.prepare("SELECT id FROM users WHERE id != ?").all(excludeId).map(r => r.id);
-    }
-    return db.prepare("SELECT id FROM users").all().map(r => r.id);
-  },
-
   disableUser(userId) {
     const disabledAt = new Date().toISOString();
     db.prepare("UPDATE users SET disabled_at = ? WHERE id = ?").run(disabledAt, userId);

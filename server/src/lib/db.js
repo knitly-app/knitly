@@ -8,7 +8,6 @@ import { reactionQueries } from "./db/reactions.js";
 import { commentQueries } from "./db/comments.js";
 import { pollQueries } from "./db/polls.js";
 import { moderationQueries } from "./db/moderation.js";
-import { followQueries } from "./db/follows.js";
 import { notificationQueries } from "./db/notifications.js";
 import { inviteQueries } from "./db/invites.js";
 import { circleQueries } from "./db/circles.js";
@@ -30,7 +29,6 @@ export const dbUtils = {
   ...commentQueries,
   ...pollQueries,
   ...moderationQueries,
-  ...followQueries,
   ...notificationQueries,
   ...inviteQueries,
   ...circleQueries,
