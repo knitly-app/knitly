@@ -1,24 +1,9 @@
 import path from 'path'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig } from 'vite'
 import preact from '@preact/preset-vite'
 
-const projectRoot = path.resolve(__dirname, '..')
-const frontendNodeModules = path.resolve(__dirname, 'node_modules')
-
-function resolveCustomImports(): Plugin {
-  return {
-    name: 'resolve-custom-imports',
-    enforce: 'pre',
-    resolveId(source, importer) {
-      if (!importer || !importer.startsWith(path.join(projectRoot, 'custom'))) return null
-      if (source.startsWith('.') || source.startsWith('/') || source.startsWith('@knitly')) return null
-      return this.resolve(source, path.join(frontendNodeModules, '_virtual.js'), { skipSelf: true })
-    },
-  }
-}
-
 export default defineConfig({
-  plugins: [resolveCustomImports(), preact()],
+  plugins: [preact()],
   server: {
     fs: { allow: [path.resolve(__dirname, '..')] },
     proxy: {
@@ -37,7 +22,6 @@ export default defineConfig({
     alias: {
       react: 'preact/compat',
       'react-dom': 'preact/compat',
-      '@knitly': path.resolve(__dirname, 'src'),
     },
   },
   build: {

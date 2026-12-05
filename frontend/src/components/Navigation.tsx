@@ -8,23 +8,6 @@ import { useChatStatus } from '../hooks/useChat'
 import { useUIStore } from '../stores/ui'
 import { useAppSettings } from '../hooks/useAppSettings'
 
-import type { LucideIcon } from 'lucide-preact'
-
-interface CustomNavItem {
-  to?: string
-  href?: string
-  label: string
-  icon: LucideIcon
-}
-
-interface CustomExtModule {
-  customNavItems?: CustomNavItem[]
-}
-
-const customModules = import.meta.glob<CustomExtModule>('../../../custom/frontend/index.ts', { eager: true })
-const customNavModule = Object.values(customModules)[0]
-const loadedCustomNavItems: CustomNavItem[] = customNavModule?.customNavItems ?? []
-
 export function Navigation() {
   const location = useLocation()
   const unreadCount = useUnreadCount()
@@ -51,7 +34,6 @@ export function Navigation() {
     { to: '/profile/$id', params: { id: 'me' }, label: 'Profile', icon: User },
     { to: '/members', label: 'Members', icon: Users },
     ...(user?.role === 'admin' ? [{ to: '/admin', label: 'Admin', icon: Shield }] : []),
-    ...loadedCustomNavItems,
     { to: '/settings', label: 'Settings', icon: Settings },
   ]
 
@@ -129,39 +111,21 @@ export function Navigation() {
 
           <div className="grid grid-cols-3 gap-2 px-4 pb-10 pt-1">
             {moreSheetItems.map((item) => {
-              const href = 'href' in item ? item.href : undefined
-              const to = 'to' in item ? item.to : undefined
-              const active = to ? isActive(to) : false
+              const active = isActive(item.to)
               const Icon = item.icon
               const className = `flex flex-col items-center gap-2 p-4 rounded-2xl transition-colors cursor-pointer ${
                 active ? 'bg-accent-50 text-accent-600' : 'text-gray-500 hover:bg-gray-50'
               }`
-              const content = (
-                <>
-                  <Icon size={22} strokeWidth={active ? 2.5 : 2} aria-hidden="true" />
-                  <span className="text-xs font-medium leading-tight text-center">{item.label}</span>
-                </>
-              )
-              return href ? (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMoreOpen(false)}
-                  className={className}
-                >
-                  {content}
-                </a>
-              ) : (
+              return (
                 <Link
-                  key={to}
-                  to={to as never}
+                  key={item.to}
+                  to={item.to as never}
                   params={'params' in item ? (item.params as never) : undefined}
                   onClick={() => setMoreOpen(false)}
                   className={className}
                 >
-                  {content}
+                  <Icon size={22} strokeWidth={active ? 2.5 : 2} aria-hidden="true" />
+                  <span className="text-xs font-medium leading-tight text-center">{item.label}</span>
                 </Link>
               )
             })}
@@ -212,51 +176,6 @@ export function Navigation() {
             )
           })}
         </div>
-
-        {/* Tools section */}
-        {loadedCustomNavItems.length > 0 && (
-          <>
-            <div className="w-full my-4 flex items-center gap-3">
-              <div className="flex-1 border-t border-gray-100" />
-              <span className="hidden lg:block text-[10px] font-semibold uppercase tracking-widest text-gray-300">
-                Tools
-              </span>
-              <div className="flex-1 border-t border-gray-100" />
-            </div>
-            <div className="space-y-1 w-full">
-              {loadedCustomNavItems.map((item) => {
-                const active = item.to ? isActive(item.to) : false
-                const Icon = item.icon
-                const className = `w-full flex items-center justify-center lg:justify-start space-x-4 p-3 rounded-2xl transition-all ${
-                  active ? 'bg-accent-50 text-accent-600' : 'text-gray-400 hover:bg-gray-50 hover:text-gray-600'
-                }`
-                const content = (
-                  <>
-                    <Icon size={22} strokeWidth={active ? 2.5 : 2} aria-hidden="true" />
-                    <span className={`hidden lg:inline font-medium text-sm ${active ? 'text-accent-600' : 'text-gray-600'}`}>
-                      {item.label}
-                    </span>
-                  </>
-                )
-                return item.href ? (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={className}
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  <Link key={item.to} to={item.to as never} className={className}>
-                    {content}
-                  </Link>
-                )
-              })}
-            </div>
-          </>
-        )}
 
         <div className="mt-6 w-full">
           <button

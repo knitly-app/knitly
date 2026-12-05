@@ -206,11 +206,4 @@ export const postQueries = {
       };
     });
   },
-
-  isMediaUrlReferenced(urlFragment) {
-    const row = db.prepare(
-      `SELECT 1 FROM post_media WHERE url LIKE '%' || ? || '%' LIMIT 1`
-    ).get(urlFragment);
-    return !!row;
-  },
 };

@@ -34,7 +34,6 @@ ADMIN_EMAIL=you@example.com ADMIN_PASSWORD=yourpass bun --cwd server run seed
 ```
 frontend/     Preact SPA (TanStack Query/Router, Tailwind v4)
 server/       Hono API (Bun, SQLite, session auth)
-custom/       Gitignored per-deployment extensions
 deploy/       Example configs (Caddy, systemd, env)
 ```
 

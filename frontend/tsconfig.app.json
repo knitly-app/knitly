@@ -10,15 +10,12 @@
     "paths": {
       "react": ["./node_modules/preact/compat/"],
       "react-dom": ["./node_modules/preact/compat/"],
-      "@knitly/*": ["./src/*"],
       "preact": ["./node_modules/preact"],
       "preact/hooks": ["./node_modules/preact/hooks"],
       "preact/compat": ["./node_modules/preact/compat"],
       "preact/jsx-runtime": ["./node_modules/preact/jsx-runtime"],
       "lucide-preact": ["./node_modules/lucide-preact"],
-      "@tanstack/react-query": ["./node_modules/@tanstack/react-query"],
-      "@ai-sdk/react": ["./node_modules/@ai-sdk/react"],
-      "ai": ["./node_modules/ai"]
+      "@tanstack/react-query": ["./node_modules/@tanstack/react-query"]
     },
 
     "moduleResolution": "bundler",
@@ -35,6 +32,6 @@
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "../custom/frontend"],
+  "include": ["src"],
   "exclude": ["src/__tests__", "src/test", "src/entry-test"]
 }
