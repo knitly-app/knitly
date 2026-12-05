@@ -381,14 +381,6 @@ async function seed() {
     }
   }
 
-  for (let i = 1; i < userIds.length; i++) {
-    db.prepare(`
-      INSERT INTO notifications (user_id, type, actor_id, read, created_at)
-      VALUES (?, 'follow', ?, ?, ?)
-    `).run(userIds[0], userIds[i], 1, pastDate(randomInt(25, 35)));
-    notifCount++;
-  }
-
   // Mention notifications for mike (from the @mention posts)
   // Post 22 (alex mentions mike), Post 23 (taylor mentions mike), Post 24 (sarah mentions mike)
   const mentionPosts = [
