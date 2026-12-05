@@ -270,18 +270,6 @@ async function seed() {
   logInfo(`  Created ${userIds.length} users`);
   logInfo("");
 
-  logInfo("Creating full mesh follows...");
-  let followCount = 0;
-  for (const followerId of userIds) {
-    for (const followingId of userIds) {
-      if (followerId !== followingId) {
-        db.prepare(`INSERT INTO follows (follower_id, following_id, created_at) VALUES (?, ?, ?)`)
-          .run(followerId, followingId, pastDate(randomInt(20, 40)));
-        followCount++;
-      }
-    }
-  }
-  logInfo(`  Created ${followCount} follow relationships`);
   logInfo("");
 
   logInfo("Creating posts...");
