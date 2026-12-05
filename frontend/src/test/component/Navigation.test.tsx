@@ -240,15 +240,15 @@ describe("Navigation — mobile More sheet open/close", () => {
   it("sheet grid renders the correct number of links for a regular user", async () => {
     await renderNav(makeUser({ role: "member" }));
     const sheetLinks = document.querySelectorAll(".grid.grid-cols-3 a");
-    // Profile, Members, Ext Demo, Ext Link (custom), Settings = 5 links
-    expect(sheetLinks.length).toBe(5);
+    // Profile, Members, Settings
+    expect(sheetLinks.length).toBe(3);
   });
 
   it("sheet grid renders an extra Admin link for admin users", async () => {
     await renderNav(makeUser({ role: "admin" }));
     const sheetLinks = document.querySelectorAll(".grid.grid-cols-3 a");
-    // Profile, Members, Admin, Ext Demo, Ext Link (custom), Settings = 6 links
-    expect(sheetLinks.length).toBe(6);
+    // Profile, Members, Admin, Settings
+    expect(sheetLinks.length).toBe(4);
   });
 });
 
@@ -328,51 +328,5 @@ describe("Navigation — no user logged in", () => {
   it("does not show Admin link when no user", async () => {
     await renderNav(null);
     expect(screen.queryByText("Admin")).toBeNull();
-  });
-});
-
-describe("Navigation — custom nav (Tools section)", () => {
-  it("renders the Tools section divider in the desktop sidebar", async () => {
-    await renderNav(makeUser());
-    const sidebar = document.querySelector("aside");
-    expect(sidebar?.textContent).toContain("Tools");
-  });
-
-  it("renders the Ext Demo link in the desktop sidebar", async () => {
-    await renderNav(makeUser());
-    const sidebar = document.querySelector("aside");
-    const extDemoLinks = sidebar?.querySelectorAll('a[href="/ext-demo"]');
-    expect(extDemoLinks?.length).toBeGreaterThan(0);
-  });
-
-  it("renders the Ext Demo label text in the desktop sidebar", async () => {
-    await renderNav(makeUser());
-    const sidebar = document.querySelector("aside");
-    expect(sidebar?.textContent).toContain("Ext Demo");
-  });
-
-  it("renders the Ext Demo item in the More sheet", async () => {
-    await renderNav(makeUser());
-    const sheetGrid = document.querySelector(".grid.grid-cols-3");
-    expect(sheetGrid?.textContent).toContain("Ext Demo");
-  });
-});
-
-describe("Navigation — custom external link", () => {
-  it("renders an external nav item as a new-tab anchor in the sidebar", async () => {
-    await renderNav(makeUser());
-    const sidebar = document.querySelector("aside");
-    const link = sidebar?.querySelector('a[href="https://example.com"]');
-    expect(link).not.toBeNull();
-    expect(link?.getAttribute("target")).toBe("_blank");
-    expect(link?.getAttribute("rel")).toContain("noopener");
-  });
-
-  it("renders the external nav item in the More sheet as a new-tab anchor", async () => {
-    await renderNav(makeUser());
-    const sheetGrid = document.querySelector(".grid.grid-cols-3");
-    const link = sheetGrid?.querySelector('a[href="https://example.com"]');
-    expect(link).not.toBeNull();
-    expect(link?.getAttribute("target")).toBe("_blank");
   });
 });

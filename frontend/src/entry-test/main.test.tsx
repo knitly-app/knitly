@@ -122,8 +122,6 @@ describe("main entry", () => {
   //   • All module-level expressions (route definitions, queryClient,
   //     authQueryOptions, publicRoutePrefixes, router, fetchSettings call)
   //   • render() side-effect
-  //   • customChildRoutes: vite-macros supplies customRoutes:[] so .map() is
-  //     called but its callback is never invoked (lines 318-320 are E2E-only)
   // -------------------------------------------------------------------------
   it("bootstraps the app and renders into #app", async () => {
     document.body.innerHTML = '<div id="app"></div>';

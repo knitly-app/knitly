@@ -57,14 +57,6 @@ export async function createApp() {
   app.route("/api/chat", chatRouter);
   app.route("/api/setup", setupRouter);
 
-  try {
-    const { customRouter } = await import("../../custom/server/index.js");
-    app.route("/api/custom", customRouter);
-    logInfo("Custom extensions loaded.");
-  } catch {
-    // No custom extensions
-  }
-
   if (useLocalStorage) {
     app.use("/uploads/*", serveStatic({ root: "../" }));
     logInfo("Local uploads enabled.");
@@ -75,7 +67,7 @@ export async function createApp() {
     app.get("*", async (c) => {
       const fs = await import("node:fs");
       const html = fs.readFileSync(
-        new URL("../../../frontend/dist/index.html", import.meta.url),
+        new URL("../../frontend/dist/index.html", import.meta.url),
         "utf-8"
       );
       return c.html(html);

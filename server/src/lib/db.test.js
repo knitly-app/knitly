@@ -35,7 +35,7 @@ const EXPECTED_METHODS = [
   "getEmailChangeToken", "deleteEmailChangeToken", "deleteEmailChangeTokensByUser",
   "updateUserEmail", "getAdminCount", "getPasswordHash", "createApiKey", "getApiKeyByHash",
   "updateApiKeyLastUsed", "getApiKeysByUser", "revokeApiKey", "revokeApiKeysByUser",
-  "deleteApiKeysByUser", "getBots", "getCommentsSince", "isMediaUrlReferenced",
+  "deleteApiKeysByUser", "getBots", "getCommentsSince",
 ];
 
 describe("dbUtils interface", () => {
