@@ -9,6 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Install dependencies
 COPY package.json bun.lock ./
 COPY frontend/package.json frontend/
+COPY frontend/scripts/ frontend/scripts/
 COPY server/package.json server/
 RUN bun install --frozen-lockfile
 

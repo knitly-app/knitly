@@ -5,8 +5,7 @@
   "type": "module",
   "workspaces": [
     "frontend",
-    "server",
-    "custom"
+    "server"
   ],
   "scripts": {
     "dev": "concurrently \"bun run dev:frontend\" \"bun run dev:server\"",
