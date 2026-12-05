@@ -67,7 +67,7 @@ export async function createApp() {
     app.get("*", async (c) => {
       const fs = await import("node:fs");
       const html = fs.readFileSync(
-        new URL("../../../frontend/dist/index.html", import.meta.url),
+        new URL("../../frontend/dist/index.html", import.meta.url),
         "utf-8"
       );
       return c.html(html);
