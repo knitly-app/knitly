@@ -85,7 +85,7 @@ export interface Comment {
 
 export interface Notification {
   id: string
-  type: 'reaction' | 'comment' | 'follow' | 'invite'
+  type: 'reaction' | 'comment' | 'invite'
   fromUserId: string
   fromUsername: string
   fromDisplayName: string
@@ -188,10 +188,6 @@ export const auth = {
 export const users = {
   get: (id: string) => api.get<User>(`/users/${id}`),
   update: (id: string, data: Partial<User>) => api.patch<User>(`/users/${id}`, data),
-  followers: (id: string) => api.get<User[]>(`/users/${id}/followers`),
-  following: (id: string) => api.get<User[]>(`/users/${id}/following`),
-  follow: (id: string) => api.post(`/users/${id}/follow`),
-  unfollow: (id: string) => api.delete(`/users/${id}/follow`),
   list: () => api.get<User[]>('/users'),
 }
 

@@ -270,18 +270,6 @@ async function seed() {
   logInfo(`  Created ${userIds.length} users`);
   logInfo("");
 
-  logInfo("Creating full mesh follows...");
-  let followCount = 0;
-  for (const followerId of userIds) {
-    for (const followingId of userIds) {
-      if (followerId !== followingId) {
-        db.prepare(`INSERT INTO follows (follower_id, following_id, created_at) VALUES (?, ?, ?)`)
-          .run(followerId, followingId, pastDate(randomInt(20, 40)));
-        followCount++;
-      }
-    }
-  }
-  logInfo(`  Created ${followCount} follow relationships`);
   logInfo("");
 
   logInfo("Creating posts...");
@@ -391,14 +379,6 @@ async function seed() {
       `).run(userIds[postOwnerIdx], userIds[c.userIdx], postId, randomInt(0, 1), pastDate(randomInt(0, 5)));
       notifCount++;
     }
-  }
-
-  for (let i = 1; i < userIds.length; i++) {
-    db.prepare(`
-      INSERT INTO notifications (user_id, type, actor_id, read, created_at)
-      VALUES (?, 'follow', ?, ?, ?)
-    `).run(userIds[0], userIds[i], 1, pastDate(randomInt(25, 35)));
-    notifCount++;
   }
 
   // Mention notifications for mike (from the @mention posts)

@@ -229,22 +229,6 @@ describe("P1 unit", () => {
     expect(after.length).toBe(0);
   });
 
-  test("follows counts and idempotent", async () => {
-    const passwordHash = await hashPassword("password123");
-    const a = dbUtils.createUser("a@test.com", "a", "A", passwordHash);
-    const b = dbUtils.createUser("b@test.com", "b", "B", passwordHash);
-
-    dbUtils.follow(a, b);
-    dbUtils.follow(a, b);
-    expect(dbUtils.isFollowing(a, b)).toBe(true);
-    expect(dbUtils.getFollowerCount(b)).toBe(1);
-    expect(dbUtils.getFollowingCount(a)).toBe(1);
-
-    dbUtils.unfollow(a, b);
-    dbUtils.unfollow(a, b);
-    expect(dbUtils.isFollowing(a, b)).toBe(false);
-  });
-
   test("notifications read", async () => {
     const passwordHash = await hashPassword("password123");
     const userId = dbUtils.createUser("notify@test.com", "notify", "Notify", passwordHash);
@@ -453,7 +437,7 @@ describe("P0 integration", () => {
 });
 
 describe("P1 integration", () => {
-  test("users list/get/update/follow", async () => {
+  test("users list/get/update", async () => {
     const { userAId, userBId, sessionA, sessionB } = await seedTwoUsers();
 
     const listRes = await jsonReq("/api/users", { cookie: sessionA });
@@ -464,8 +448,6 @@ describe("P1 integration", () => {
     const meRes = await jsonReq("/api/users/me", { cookie: sessionA });
     const meBody = await meRes.json();
     expect(meBody.id).toBe(String(userAId));
-    expect(meBody.followers).toBe(0);
-    expect(meBody.following).toBe(0);
 
     const unauthGet = await jsonReq(`/api/users/${userAId}`);
     expect(unauthGet.status).toBe(401);
@@ -484,31 +466,10 @@ describe("P1 integration", () => {
     });
     expect(forbidden.status).toBe(403);
 
-    const followSelf = await jsonReq(`/api/users/${userAId}/follow`, { method: "POST", cookie: sessionA });
-    expect(followSelf.status).toBe(400);
-
-    const followRes = await jsonReq(`/api/users/${userBId}/follow`, { method: "POST", cookie: sessionA });
-    expect(followRes.status).toBe(200);
-
-    const getOther = await jsonReq(`/api/users/${userBId}`, { cookie: sessionA });
-    const otherBody = await getOther.json();
-    expect(otherBody.isFollowing).toBe(true);
-
     const getByUsername = await jsonReq("/api/users/@bob", { cookie: sessionA });
     expect(getByUsername.status).toBe(200);
     const byUsernameBody = await getByUsername.json();
     expect(byUsernameBody.id).toBe(String(userBId));
-
-    const followersRes = await jsonReq(`/api/users/${userBId}/followers`, { cookie: sessionA });
-    const followers = await followersRes.json();
-    expect(followers.length).toBe(1);
-
-    const followingRes = await jsonReq(`/api/users/${userAId}/following`, { cookie: sessionA });
-    const following = await followingRes.json();
-    expect(following.length).toBe(1);
-
-    const unfollowRes = await jsonReq(`/api/users/${userBId}/follow`, { method: "DELETE", cookie: sessionA });
-    expect(unfollowRes.status).toBe(200);
   });
 
   test("user posts reaction flag", async () => {

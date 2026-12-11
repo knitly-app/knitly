@@ -21,18 +21,6 @@ describe("users endpoints", () => {
     expect(call.body).toMatchObject({ displayName: "B" });
   });
 
-  it("followers lists followers", async () => {
-    fetchMock = mockFetch([]);
-    await users.followers("1");
-    expect(fetchMock.lastCall()).toMatchObject({ url: "/api/users/1/followers", method: "GET" });
-  });
-
-  it("following lists following", async () => {
-    fetchMock = mockFetch([]);
-    await users.following("1");
-    expect(fetchMock.lastCall()).toMatchObject({ url: "/api/users/1/following", method: "GET" });
-  });
-
   it("list fetches all users", async () => {
     fetchMock = mockFetch([]);
     await users.list();

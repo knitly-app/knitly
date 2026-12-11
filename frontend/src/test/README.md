@@ -55,8 +55,7 @@ Options: `{ queryClient, path, initialEntries, withProviders: false }`.
 For hooks needing `QueryClientProvider`. Mutations are async — `await waitFor(...)`.
 
 ```ts
-const { result } = renderHookWithClient(() => useFollow("u1"));
-result.current.follow();
+const { result } = renderHookWithClient(() => useCircles());
 await waitFor(() => expect(fetchMock.calls.length).toBeGreaterThan(0));
 ```
 

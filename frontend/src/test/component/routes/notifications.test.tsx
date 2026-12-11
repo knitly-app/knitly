@@ -140,14 +140,6 @@ describe("NotificationsRoute — populated", () => {
     });
   });
 
-  it("renders notification text for follow type (default/interacted)", async () => {
-    const notif = makeNotif({ type: "follow", postId: undefined });
-    await renderNotifications([notif]);
-    await waitFor(() => {
-      expect(screen.getByText(/interacted with you/i)).toBeInTheDocument();
-    });
-  });
-
   it("uses fromUsername as fallback when fromDisplayName is empty", async () => {
     const notif = makeNotif({ fromDisplayName: "", fromUsername: "bobsmith" });
     await renderNotifications([notif]);

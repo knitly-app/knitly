@@ -12,14 +12,13 @@ const { dbUtils, db } = await import("./db.js");
 // method goes missing or is renamed during the split, this test fails.
 const EXPECTED_METHODS = [
   "getUserById", "getUserByEmail", "getUserByUsername", "createUser", "updateUser",
-  "getAllUsers", "getAllUserIds", "createSession", "getSession", "disableUser",
+  "getAllUsers", "createSession", "getSession", "disableUser",
   "enableUser", "updateUserRole", "deleteUser", "deleteSessionsByUser", "transferOwnership",
   "deleteSession", "createPost", "getPost", "getFeed", "deletePost", "updatePost",
   "getUserPosts", "addPostMedia", "getPostMediaMap", "attachMedia", "attachMediaAndReactions",
   "addReaction", "removeReaction", "getUserReaction", "getReactionCounts", "getReactionCountsMap",
   "getUserReactionsMap", "createComment", "getComment", "getComments", "deleteComment",
-  "getModerationFeed", "follow", "unfollow", "isFollowing", "getFollowers", "getFollowing",
-  "getFollowerCount", "getFollowingCount", "createNotification", "getNotifications",
+  "getModerationFeed", "createNotification", "getNotifications",
   "markNotificationRead", "markAllNotificationsRead", "clearAllNotifications", "createInvite",
   "getInviteByToken", "listInvites", "markInviteUsed", "revokeInviteByToken", "searchUsers",
   "searchPosts", "getStats", "needsSetup", "createAuditEntry", "getAuditLog", "createCircle",
@@ -77,12 +76,6 @@ describe("dbUtils cross-domain wiring (smoke)", () => {
     const c = dbUtils.createComment(postId, bob, "nice");
     expect(c.content).toBe("nice");
     expect(dbUtils.getComments(postId).length).toBe(1);
-  });
-
-  it("follows round-trip", () => {
-    dbUtils.follow(bob, alice);
-    expect(dbUtils.isFollowing(bob, alice)).toBe(true);
-    expect(dbUtils.getFollowerCount(alice)).toBe(1);
   });
 
   it("notifications use cross-domain canUserViewPost", () => {
