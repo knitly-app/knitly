@@ -8,13 +8,13 @@ Core social features working: posts, comments, reactions, circles, notifications
 
 ## Critical Issues
 
-- [ ] **🔴 Git security cleanup** — Console.logs exposing personal info, log folders not in .gitignore (may require repo reset)
+- [ ] **🔴 Git security cleanup** — Console.logs removed and `logs/` gitignored, but `server/logs/*.json` still in git history (needs history rewrite)
 
 ## Bugs
 
 - [x] ~~Image auto-save~~ — Header/profile images save on upload
 - [x] ~~Image cleanup~~ — Old images cleaned up on replace
-- [ ] **Heart icon styling** — Should be black/white like other icons until someone actually reacts
+- [x] **Heart icon styling** — Gray like other icons until you react
 - [ ] **Mobile scroll bug** — Can scroll up and navigation leaves bottom of page
 - [ ] **Lobby mobile CSS** — Doesn't fit properly, scaling issues on mobile
 - [ ] **Localhost DB reset** — Dev mode showing initial setup when DB already exists
@@ -31,7 +31,7 @@ Core social features working: posts, comments, reactions, circles, notifications
 ### Media
 - [x] **Video uploads** — 30s max, 720p, ffmpeg transcoding, CreatePostModal redesign
 - [x] ~~Profile header image~~ — Custom banner/cover photo for profiles
-- [ ] **Profile media tab** — Grid of all user's photos/videos on profile (like X/Twitter Media tab), click through to post
+- [x] **Profile media tab** — Grid of all user's photos/videos on profile, click through to post
 
 ### Profile
 - [x] **Header/cover image upload** — Replace gradient with custom image
@@ -42,9 +42,9 @@ Core social features working: posts, comments, reactions, circles, notifications
 - [x] **Polls** — Simple voting on posts
 
 ### Account
-- [ ] **Password reset** — Email-based recovery flow (design doc exists)
-- [ ] **Email change** — Allow users to update their email address
-- [ ] **Account deletion** — Self-service with confirmation
+- [x] **Password reset** — Email-based forgot/reset flow, admin-generated reset links, change password in settings
+- [x] **Email change** — Confirmation link sent to new address
+- [x] **Account deletion** — Self-service, 30-day grace period with cancel
 
 ### Progressive Web App
 - [ ] **iOS PWA support** — Make app installable on iOS devices
@@ -61,15 +61,12 @@ Core social features working: posts, comments, reactions, circles, notifications
 - [ ] Disk usage / storage overview
 - [ ] Database backup/restore
 - [ ] Exportable archive (zip download)
+- [ ] Delete network (permanent)
 
 ---
 
 ### Extensibility
 - [x] **Agent API** — API key auth, bot accounts, `since` param for content discovery
-- [x] **Custom Extensions System** — Gitignored `custom/` directory with conditional loading, three initial features:
-  - [x] Homelab Portal — config-driven service card grid
-  - [x] AI Chat — streaming OpenRouter chat via AI SDK (ephemeral)
-  - [x] Image Generation — OpenRouter image gen with download + post-to-feed
 
 ## Phase 2 — Community Features
 
